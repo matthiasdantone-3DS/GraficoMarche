@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grafico delle Marche Preferite</title>
+  <meta name="description" content="Scegli le tue marche preferite in ogni categoria e confrontale con quelle degli altri. Scarica il grafico.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">GM</span>
+        <div>
+          <h1>Grafico Marche</h1>
+          <p class="subtitle">Le tue marche preferite in ogni categoria</p>
+        </div>
+      </div>
+      <nav class="topbar-actions">
+        <button id="btnAccount" class="btn btn-ghost">Account</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="intro" class="card">
+      <h2>Benvenuto</h2>
+      <p>Scegli la tua marca preferita in ogni categoria. Il grafico confronta le tue scelte con le preferenze della community. Alla fine puoi scaricare l'immagine del grafico.</p>
+      <p class="muted">Destinatario: Matthias Dantone &mdash; Istituto Tecnico Buonarroti di Trento.</p>
+    </section>
+
+    <section id="auth" class="card hidden">
+      <h2>Account (locale)</h2>
+      <p class="muted">Gli account sono salvati solo in questo browser. Le password sono memorizzate come hash bcrypt con salt. Nessuna chiave o segreto e presente nel codice.</p>
+      <div class="auth-grid">
+        <div>
+          <h3>Registrati</h3>
+          <form id="formRegister">
+            <label>Nome utente <input type="text" id="regUser" required autocomplete="username"></label>
+            <label>Password <input type="password" id="regPass" required autocomplete="new-password"></label>
+            <button type="submit" class="btn">Crea account</button>
+          </form>
+        </div>
+        <div>
+          <h3>Accedi</h3>
+          <form id="formLogin">
+            <label>Nome utente <input type="text" id="loginUser" required autocomplete="username"></label>
+            <label>Password <input type="password" id="loginPass" required autocomplete="current-password"></label>
+            <button type="submit" class="btn">Accedi</button>
+          </form>
+        </div>
+      </div>
+      <div id="authStatus" class="status"></div>
+      <button id="btnLogout" class="btn btn-ghost hidden">Esci</button>
+    </section>
+
+    <section id="choices" class="card">
+      <h2>Scegli le tue marche preferite</h2>
+      <div id="categories"></div>
+      <div class="actions">
+        <button id="btnGenerate" class="btn">Genera grafico</button>
+        <button id="btnReset" class="btn btn-ghost">Resetta scelte</button>
+      </div>
+      <div id="choicesStatus" class="status"></div>
+    </section>
+
+    <section id="chart-section" class="card hidden">
+      <h2>Il tuo grafico</h2>
+      <canvas id="chart" width="800" height="420"></canvas>
+      <div class="actions">
+        <button id="btnDownload" class="btn">Scarica immagine (PNG)</button>
+      </div>
+      <div id="chartLegend" class="legend"></div>
+    </section>
+
+    <section id="community" class="card">
+      <h2>Preferenze della community (esempio)</h2>
+      <p class="muted">Dati aggregati di esempio usati per il confronto. Le tue scelte si aggiungono al totale.</p>
+      <div id="communityTables"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Grafico Marche &mdash; app web in italiano, ottimizzata per telefono e computer.</p>
+      <p class="muted">Realizzato per Matthias Dantone, Istituto Tecnico Buonarroti di Trento.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
